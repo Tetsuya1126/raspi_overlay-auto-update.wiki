@@ -35,38 +35,36 @@ The goal is to guarantee:
 
 
 ## Work flow
-systemd timer
-      |
-      v
-overlay-auto-update
-      |
-      v
-get_last_stage
-get_overlay_status
-      |
-      v
-Cooldown check (STAGE=2 && DONE_AT exists?)
-      |
-      v
-Stage check (STAGE <2 ?)
-      |
-      +-----------------------------+
-      |                             |
-     Yes                           No (STAGE>=2)
-      |                             |
-      v                             v
-Overlay check                   Overlay OFF?
-(OVERLAY_ON?)                     |
-  |                                |
-  +-----------+                    +-------+
-  |           |                    |       |
- Yes         No                   Yes     No
-  |           |                    |       |
-  v           v                    v       v
-disable    set_stage 1        record_done  cleanup
-overlay    apt upgrade        restore
-set_stage0 set_stage 2        overlay
-reboot     reboot              reboot
-                                |
-                                v
-                        Normal protected mode
+                 ┌───────────────────┐
+                 │ systemd timer     │
+                 └─────────┬─────────┘
+                           v
+                      ┌────┴────┐
+                      │ STAGE 0 │  (Overlay ON)
+                      └────┬────┘
+                           |
+              disable ovl + reboot
+                           |
+                           v
+                      ┌────┴────┐
+                      │ STAGE 1 │ (Overlay OFF)
+                      └────┬────┘
+                           |
+                    apt upgrade
+                           |
+                      set_stage 2
+                           |
+                        reboot
+                           |
+                           v
+                      ┌────┴────┐
+                      │ STAGE 2 │
+                      └────┬────┘
+                           |
+        +------------------+------------------+
+        |                                     |
+Overlay OFF                              Overlay ON
+restore ovl + reboot                      cleanup
+        |
+        v
+   Normal mode
