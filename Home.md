@@ -23,3 +23,9 @@ Raspberry Pi / Debian systems using OverlayFS and systemd.
 git clone https://github.com/Tetsuya1126/raspi_overlay-auto-update.git
 cd raspi_overlay-auto-update
 sudo bash install.sh
+
+---
+
+## Dry-run
+
+sudo overlay-auto-update.sh --dry-run
