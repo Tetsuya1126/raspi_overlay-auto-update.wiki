@@ -64,7 +64,7 @@ The goal is to guarantee:
         +------------------+------------------+
         |                                     |
     Overlay OFF                          Overlay ON
-restore overlay + reboot                   cleanup
+ restore overlay + reboot                  cleanup
         |
         v
    Normal mode
