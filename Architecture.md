@@ -37,13 +37,14 @@ The goal is to guarantee:
 ## Work flow
                  ┌───────────────────┐
                  │   systemd timer   │
-                 └─────────┬─────────┘
+                 └─────────┬─────────┘　　　[STAGE2 guard]
+                           |　      　　　　　- if DONE_AT exists -> cooldown
                            v
                       ┌────┴────┐
                       │ STAGE 0 │  (Overlay ON)
                       └────┬────┘
                            |
-                disable overlay + reboot
+                disable overlay + reboot (systemd timer -> script rerun)
                            |
                            v
                       ┌────┴────┐
@@ -54,7 +55,7 @@ The goal is to guarantee:
                            |
                       set_stage 2
                            |
-                        reboot
+                        reboot (systemd timer -> script rerun)
                            |
                            v
                       ┌────┴────┐
