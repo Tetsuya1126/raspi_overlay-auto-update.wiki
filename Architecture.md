@@ -35,41 +35,38 @@ The goal is to guarantee:
 
 
 ## Work flow
-
-+---------------------+
-|   systemd timer    |
-+----------+----------+
-           |
-           v
-+----------+----------+
-| overlay-auto-update |
-+----------+----------+
-           |
-           v
- +--------------------+
- |   STAGE CHECK      |
- +----+----------+----+
-      |          |
-      v          v
-
-[Overlay ON]   [Overlay OFF]
-  STAGE 0        STAGE 1
-   |               |
-   v               v
-Disable          apt upgrade
-Overlay              |
-   |                  v
-   +--------- reboot -----------+
-                                  |
-                                  v
-                            STAGE 2
-                                  |
-                                  v
-                          Restore Overlay
-                                  |
-                                  v
-                                reboot
-                                  |
-                                  v
-                         Normal protected mode
-
+systemd timer
+      |
+      v
+overlay-auto-update
+      |
+      v
+get_last_stage
+get_overlay_status
+      |
+      v
+Cooldown check (STAGE=2 && DONE_AT exists?)
+      |
+      v
+Stage check (STAGE <2 ?)
+      |
+      +-----------------------------+
+      |                             |
+     Yes                           No (STAGE>=2)
+      |                             |
+      v                             v
+Overlay check                   Overlay OFF?
+(OVERLAY_ON?)                     |
+  |                                |
+  +-----------+                    +-------+
+  |           |                    |       |
+ Yes         No                   Yes     No
+  |           |                    |       |
+  v           v                    v       v
+disable    set_stage 1        record_done  cleanup
+overlay    apt upgrade        restore
+set_stage0 set_stage 2        overlay
+reboot     reboot              reboot
+                                |
+                                v
+                        Normal protected mode
