@@ -36,21 +36,21 @@ The goal is to guarantee:
 
 ## Work flow
                  ┌───────────────────┐
-                 │ systemd timer     │
+                 │   systemd timer   │
                  └─────────┬─────────┘
                            v
                       ┌────┴────┐
                       │ STAGE 0 │  (Overlay ON)
                       └────┬────┘
                            |
-              disable ovl + reboot
+                disable overlay + reboot
                            |
                            v
                       ┌────┴────┐
                       │ STAGE 1 │ (Overlay OFF)
                       └────┬────┘
                            |
-                    apt upgrade
+                      apt upgrade
                            |
                       set_stage 2
                            |
@@ -64,7 +64,7 @@ The goal is to guarantee:
         +------------------+------------------+
         |                                     |
 Overlay OFF                              Overlay ON
-restore ovl + reboot                      cleanup
+restore overlay + reboot                   cleanup
         |
         v
    Normal mode
