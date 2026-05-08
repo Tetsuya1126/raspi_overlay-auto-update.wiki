@@ -1,4 +1,4 @@
-Welcome to the raspi_overlay-auto-update wiki!
+Welcome to the raspi_overlay-auto-update v1.0.0 wiki!
 
 # OverlayFS Safe Auto Update
 
